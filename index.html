@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yamanashi Ramen Calculator (Tailwind + jQuery 4.0)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
+</head>
+<body class="bg-stone-100 min-h-screen flex items-center justify-center p-6">
+
+    <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl overflow-hidden border border-stone-200">
+        <div class="bg-orange-700 p-8 text-center">
+            <h1 class="text-4xl mb-2">🍜</h1>
+            <h2 class="text-2xl font-bold text-white uppercase tracking-wider">Houtou Ramen</h2>
+            <p class="text-orange-100 text-sm">เครื่องคำนวณงบประมาณ - ยามานาชิ</p>
+        </div>
+
+        <div class="p-8 space-y-6">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h3 class="font-bold text-stone-800">ฟักทองโฮโต</h3>
+                    <p class="text-xs text-stone-500">Kabocha Houtou (1,200¥)</p>
+                </div>
+                <input type="number" class="qty w-20 p-2 border-2 border-stone-100 rounded-lg text-center focus:border-orange-500 focus:outline-none transition-colors" 
+                       data-price="1200" value="0" min="0">
+            </div>
+
+            <div class="flex items-center justify-between">
+                <div>
+                    <h3 class="font-bold text-stone-800">หมูป่าโฮโต</h3>
+                    <p class="text-xs text-stone-500">Boar Houtou (1,600¥)</p>
+                </div>
+                <input type="number" class="qty w-20 p-2 border-2 border-stone-100 rounded-lg text-center focus:border-orange-500 focus:outline-none transition-colors" 
+                       data-price="1600" value="0" min="0">
+            </div>
+
+            <div class="flex items-center justify-between">
+                <div>
+                    <h3 class="font-bold text-stone-800">เครื่องเคียง Motsu-ni</h3>
+                    <p class="text-xs text-stone-500">Chicken Gizzard (500¥)</p>
+                </div>
+                <input type="number" class="qty w-20 p-2 border-2 border-stone-100 rounded-lg text-center focus:border-orange-500 focus:outline-none transition-colors" 
+                       data-price="500" value="0" min="0">
+            </div>
+
+            <div class="pt-6 border-t border-stone-100">
+                <div class="flex justify-between items-end">
+                    <span class="text-stone-500 text-sm uppercase font-semibold">Total Budget</span>
+                    <span class="text-3xl font-black text-orange-700">
+                        <span id="total-price">0</span> <small class="text-lg font-normal">¥</small>
+                    </span>
+                </div>
+            </div>
+
+            <button id="btn-order" class="w-full bg-stone-800 hover:bg-orange-700 text-white font-bold py-4 rounded-xl shadow-lg transform active:scale-95 transition-all">
+                ยืนยันคำนวณงบ
+            </button>
+            
+            <div class="text-center">
+                <span class="text-[10px] text-stone-400 uppercase tracking-widest font-mono">Powered by jQuery 4.0.0 + Tailwind</span>
+            </div>
+        </div>
+    </div>
+
+<script>
+$(() => {
+    const calculateTotal = () => {
+        let total = 0;
+        $('.qty').each(function() {
+            const price = $(this).data('price');
+            const qty = $(this).val();
+            total += price * qty;
+        });
+        $('#total-price').text(total.toLocaleString());
+    };
+
+    // ใช้ jQuery 4.0 จัดการ input event
+    $('.qty').on('input', calculateTotal);
+
+    // คลิกปุ่มยืนยัน
+    $('#btn-order').on('click', function() {
+        const total = $('#total-price').text();
+        if(total === "0") {
+            alert("กรุณาเลือกราเมนก่อนครับ!");
+            return;
+        }
+        alert(`เตรียมเงินไว้เลย ${total} เยน สำหรับมื้อพิเศษ!`);
+    });
+});
+</script>
+</body>
+</html>
